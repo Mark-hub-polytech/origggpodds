@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirPods Sale | Оригинальные наушники со скидкой</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0b0b0b;color:#fff;overflow-x:hidden;position:relative;}
+
+/* Header */
+header{padding:60px 20px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(270deg,#ff0066,#00ffee,#ffcc00,#ff0066);background-size:600% 600%;animation:gradientMove 15s ease infinite;}
+header h1{font-size:2.5em;margin-bottom:10px;color:#fffa;text-shadow:0 0 5px #ff00b3,0 0 10px #ff00b3,0 0 20px #ff00b3,0 0 40px #00ffee,0 0 80px #00ffee;transition:all 0.3s ease;}
+header h1:hover{text-shadow:0 0 10px #ff00b3,0 0 20px #ff00b3,0 0 30px #00ffee,0 0 60px #00ffee,0 0 100px #ff00b3;transform:scale(1.05) rotate(-1deg);}
+header p{position:relative;display:inline-block;cursor:pointer;font-weight:600;}
+header p::after{content:'➤';position:absolute;right:-25px;opacity:0;transition:0.3s;}
+header p:hover::after{opacity:1;transform:translateX(10px);}
+@keyframes gradientMove {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* Products */
+.products{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;padding:50px 20px;position:relative;z-index:1;overflow:hidden;}
+.products canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.card{background:#111;border-radius:16px;overflow:hidden;width:280px;cursor:pointer;transform:scale(1);transition:0.4s;box-shadow:0 5px 15px rgba(255,255,255,0.05);position:relative;z-index:1;}
+.card:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 15px 25px rgba(255,255,255,0.15);}
+.card img{width:100%;height:220px;object-fit:cover;}
+.card-content{padding:20px;text-align:center;}
+.card-content h3{font-size:1.3em;margin-bottom:10px;}
+.price{margin:10px 0;font-size:1.1em;}
+.old-price{text-decoration:line-through;color:#888;margin-right:8px;}
+.new-price{color:#00ffea;font-weight:bold;font-size:1.2em;animation:pulse 1.2s infinite alternate;}
+@keyframes pulse{from{opacity:1;transform:scale(1);}to{opacity:0.7;transform:scale(1.05);}}
+.card-content p{margin-top:8px;font-size:0.95em;color:#ccc;}
+.buy-btn{display:inline-block;margin-top:12px;background:#00ffea;color:#000;padding:10px 22px;border-radius:12px;text-decoration:none;font-weight:600;transition:0.3s;}
+.buy-btn:hover{background:#ff00b3;color:#fff;transform:scale(1.05);}
+
+/* Contact section */
+.contact{background:#111;text-align:center;padding:70px 20px;position:relative;overflow:hidden;}
+.contact h2{font-size:2em;margin-bottom:15px;color:#00ffea;transition:0.5s;}
+.contact h2:hover{color:#ff00b3;transform:scale(1.1);}
+.contact p{margin-bottom:25px;font-size:1.1em;opacity:0.8;transition:0.5s;}
+.contact p:hover{color:#00ffee;}
+.contact-btn{background:#00ffea;color:#000;padding:13px 28px;border-radius:12px;font-weight:bold;text-decoration:none;transition:0.3s;}
+.contact-btn:hover{background:#ff00b3;color:#fff;transform:scale(1.05);}
+
+/* Footer */
+footer{background:#111;color:#888;text-align:center;padding:20px;font-size:0.9em;position:relative;z-index:1;}
+
+/* Modal */
+.modal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.85);}
+.modal-content{background:#111;margin:50px auto;padding:20px;border-radius:16px;max-width:400px;position:relative;animation:zoomIn 0.5s;}
+@keyframes zoomIn{from{transform:scale(0.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.close{position:absolute;top:10px;right:15px;font-size:25px;cursor:pointer;font-weight:bold;color:#ff00b3;}
+.modal-content img{width:100%;height:auto;margin-bottom:15px;}
+
+@media(max-width:768px){header h1{font-size:2em}.card{width:90%}.products{gap:15px;padding:40px 10px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 Распродажа оригинальных AirPods!</h1>
+  <p>Настоящее качество Apple — всё новое и работает идеально!</p>
+</header>
+
+<section class="products">
+  <canvas id="products-canvas"></canvas>
+
+  <div class="card" data-title="AirPods Pro" data-old="20 000 тг" data-new="4 500 тг" data-img="https://avatars.mds.yandex.net/i?id=67bb8efaf8042f5319d9df19cf60c42a_l-11004153-images-thumbs&n=13" data-desc="Оригинал Apple, всё работает.">
+    <img src="https://avatars.mds.yandex.net/i?id=67bb8efaf8042f5319d9df19cf60c42a_l-11004153-images-thumbs&n=13" alt="AirPods Pro">
+    <div class="card-content">
+      <h3>AirPods Pro</h3>
+      <div class="price"><span class="old-price">20 000 тг</span> <span class="new-price">4 500 тг</span></div>
+      <p>Оригинал Apple, всё работает.</p>
+      <a href="#contact" class="buy-btn">Связаться</a>
+    </div>
+  </div>
+
+  <div class="card" data-title="AirPods 3" data-old="18 000 тг" data-new="4 500 тг" data-img="https://static.baza.farpost.ru/v/1744596092768_bulletin" data-desc="Оригинал Apple, всё работает.">
+    <img src="https://static.baza.farpost.ru/v/1744596092768_bulletin" alt="AirPods 3">
+    <div class="card-content">
+      <h3>AirPods 3</h3>
+      <div class="price"><span class="old-price">18 000 тг</span> <span class="new-price">4 500 тг</span></div>
+      <p>Оригинал Apple, всё работает.</p>
+      <a href="#contact" class="buy-btn">Связаться</a>
+    </div>
+  </div>
+
+  <div class="card" data-title="AirPods Pro 2" data-old="25 000 тг" data-new="4 500 тг" data-img="https://avatars.mds.yandex.net/i?id=a63144a27b0664d41e32dc6c45751aa7aa90dd09-12421110-images-thumbs&n=13" data-desc="Оригинал Apple, всё работает.">
+    <img src="https://avatars.mds.yandex.net/i?id=a63144a27b0664d41e32dc6c45751aa7aa90dd09-12421110-images-thumbs&n=13" alt="AirPods Pro 2">
+    <div class="card-content">
+      <h3>AirPods Pro 2</h3>
+      <div class="price"><span class="old-price">25 000 тг</span> <span class="new-price">4 500 тг</span></div>
+      <p>Оригинал Apple, всё работает.</p>
+      <a href="#contact" class="buy-btn">Связаться</a>
+    </div>
+  </div>
+
+  <div class="card" data-title="AirPods 4" data-old="30 000 тг" data-new="4 500 тг" data-img="https://object.pscloud.io/cms/cms/Uploads/image_GYBoBv.png" data-desc="Оригинал Apple, всё работает.">
+    <img src="https://object.pscloud.io/cms/cms/Uploads/image_GYBoBv.png" alt="AirPods 4">
+    <div class="card-content">
+      <h3>AirPods 4</h3>
+      <div class="price"><span class="old-price">30 000 тг</span> <span class="new-price">4 500 тг</span></div>
+      <p>Оригинал Apple, всё работает.</p>
+      <a href="#contact" class="buy-btn">Связаться</a>
+    </div>
+  </div>
+
+  <div class="card" data-title="AirPods 2" data-old="15 000 тг" data-new="4 500 тг" data-img="https://avatars.mds.yandex.net/i?id=b1d945ddaae2c7b3659df9d5722b1b3f_l-12813659-images-thumbs&n=13" data-desc="Оригинал Apple, всё работает.">
+    <img src="https://avatars.mds.yandex.net/i?id=b1d945ddaae2c7b3659df9d5722b1b3f_l-12813659-images-thumbs&n=13" alt="AirPods 2">
+    <div class="card-content">
+      <h3>AirPods 2</h3>
+      <div class="price"><span class="old-price">15 000 тг</span> <span class="new-price">4 500 тг</span></div>
+      <p>Оригинал Apple, всё работает.</p>
+      <a href="#contact" class="buy-btn">Связаться</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <img src="" alt="product" id="modal-img">
+    <h3 id="modal-title"></h3>
+    <p><span class="old-price" id="modal-old"></span> <span class="new-price" id="modal-new"></span></p>
+    <p id="modal-desc"></p>
+    <a href="https://wa.me/77054179557" target="_blank" class="contact-btn">Написать в WhatsApp</a>
+  </div>
+</div>
+
+<section class="contact" id="contact">
+  <canvas id="contact-canvas"></canvas>
+  <h2>Связаться с нами</h2>
+  <p>Пишите прямо сейчас в WhatsApp — мы отвечаем мгновенно и поможем с выбором!</p>
+  <a href="https://wa.me/77054179557" target="_blank" class="contact-btn">Написать в WhatsApp</a>
+</section>
+
+<footer>
+© 2025 AirPods Store | Сделано с ❤️ в Казахстане | WhatsApp: +77054179557
+</footer>
+
+<script>
+// Card animation on scroll
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+},{threshold:0.1});
+cards.forEach(card=>observer.observe(card));
+
+// Modal animation
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modal-img');
+const modalTitle=document.getElementById('modal-title');
+const modalOld=document.getElementById('modal-old');
+const modalNew=document.getElementById('modal-new');
+const modalDesc=document.getElementById('modal-desc');
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    modal.style.display='block';
+    modalImg.src=card.dataset.img;
+    modalTitle.textContent=card.dataset.title;
+    modalOld.textContent=card.dataset.old;
+    modalNew.textContent=card.dataset.new;
+    modalDesc.textContent=card.dataset.desc;
+    modal.querySelector('.modal-content').style.animation='zoomIn 0.5s ease';
+  });
+});
+document.querySelector('.close').addEventListener('click',()=>{modal.style.display='none';});
+window.addEventListener('click',e=>{if(e.target==modal) modal.style.display='none';});
+
+// Products particles
+const productsCanvas=document.getElementById('products-canvas');
+const ctxP=productsCanvas.getContext('2d');
+let wP=productsCanvas.width=productsCanvas.offsetWidth;
+let hP=productsCanvas.height=productsCanvas.offsetHeight;
+const particlesP=[];
+for(let i=0;i<80;i++){particlesP.push({x:Math.random()*wP,y:Math.random()*hP,r:Math.random()*3+1,d:Math.random()*1});}
+function drawProducts(){
+  ctxP.clearRect(0,0,wP,hP);
+  ctxP.fillStyle='rgba(0,255,234,0.6)';
+  ctxP.beginPath();
+  particlesP.forEach(p=>{
+    ctxP.moveTo(p.x,p.y);
+    ctxP.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+    p.y+=Math.sin(p.d)+0.5;
+    p.x+=Math.cos(p.d)*0.5;
+    if(p.y>hP){p.y=0;p.x=Math.random()*wP;}
+    if(p.x>wP){p.x=0;}
+  });
+  ctxP.fill();
+}
+setInterval(drawProducts,33);
+window.addEventListener('resize',()=>{wP=productsCanvas.width=productsCanvas.offsetWidth;hP=productsCanvas.height=productsCanvas.offsetHeight;});
+
+// Contact particles
+const canvasC=document.getElementById('contact-canvas');
+const ctxC=canvasC.getContext('2d');
+let wC=canvasC.width=canvasC.offsetWidth;
+let hC=canvasC.height=canvasC.offsetHeight;
+const particlesC=[];
+for(let i=0;i<120;i++){particlesC.push({x:Math.random()*wC,y:Math.random()*hC,r:Math.random()*3+1,d:Math.random()*1});}
+function drawContact(){
+  ctxC.clearRect(0,0,wC,hC);
+  ctxC.fillStyle='rgba(0,255,234,0.6)';
+  ctxC.beginPath();
+  particlesC.forEach(p=>{
+    ctxC.moveTo(p.x,p.y);
+    ctxC.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+    p.y+=Math.sin(p.d)+1;
+    p.x+=Math.cos(p.d);
+    if(p.y>hC){p.y=0;p.x=Math.random()*wC;}
+    if(p.x>wC){p.x=0;}
+  });
+  ctxC.fill();
+}
+setInterval(drawContact,33);
+window.addEventListener('resize',()=>{wC=canvasC.width=canvasC.offsetWidth;hC=canvasC.height=canvasC.offsetHeight;});
+</script>
+</body>
+</html>
